@@ -56,6 +56,32 @@ def render_sr(file: str, cfg: dict[str, str], template: str) -> str:
 
 
 def render_singbox() -> dict:
+    # Выделенные ноды (Dedicated VPS)
+    custom_nodes = [
+        {
+            "type": "vless",
+            "tag": "US-JustHost-DFW",
+            "server": "193.233.204.187",
+            "server_port": 8443,
+            "uuid": "816ffb11-d046-47bf-8da0-d54b30d87f48",
+            "flow": "xtls-rprx-vision",
+            "packet_encoding": "xudp",
+            "tls": {
+                "enabled": True,
+                "server_name": "ubuntu.com",
+                "utls": {
+                    "enabled": True,
+                    "fingerprint": "chrome",
+                },
+                "reality": {
+                    "enabled": True,
+                    "public_key": "SmImNqRWvqP6xFs215N2Z5QPR49FsodXxQCosOJYU2c",
+                    "short_id": "8a7b6c5d",
+                },
+            },
+        },
+    ]
+
     # Загрузка актуальных VLESS Reality нод из кэша подписки
     cached_nodes = []
     if NODES_CACHE.exists():
@@ -83,22 +109,22 @@ def render_singbox() -> dict:
             "tolerance": 50,
         },
         {
-            "type": "urltest",
+            "type": "selector",
             "tag": "AI-GROUP",
             "outbounds": [
+                "US-JustHost-DFW",
                 "SМART-Канада [S+]",
                 "SМART-Канада",
                 "SМART-Япония",
             ],
-            "url": "http://www.gstatic.com/generate_204",
-            "interval": "3m",
-            "tolerance": 50,
+            "default": "US-JustHost-DFW",
         },
         {
             "type": "selector",
             "tag": "PROXY",
             "outbounds": [
                 "auto-eu",
+                "US-JustHost-DFW",
                 "SMART-Швеция [S+]",
                 "BRIDGE-Германия",
                 "SMART-Нидерланды [S+]",
@@ -117,7 +143,7 @@ def render_singbox() -> dict:
         },
     ]
 
-    all_outbounds = standard_outbounds + cached_nodes
+    all_outbounds = standard_outbounds + custom_nodes + cached_nodes
 
     config = {
         "log": {
