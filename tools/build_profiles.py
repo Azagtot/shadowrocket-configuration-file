@@ -68,7 +68,7 @@ def render_singbox() -> dict:
             "packet_encoding": "xudp",
             "tls": {
                 "enabled": True,
-                "server_name": "ubuntu.com",
+                "server_name": "www.apple.com",
                 "utls": {
                     "enabled": True,
                     "fingerprint": "chrome",
