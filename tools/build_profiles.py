@@ -137,7 +137,6 @@ def render_singbox() -> dict:
         {
             "type": "direct",
             "tag": "direct",
-            "domain_strategy": "ipv4_only",
         },
         {
             "type": "block",
@@ -163,24 +162,23 @@ def render_singbox() -> dict:
         "dns": {
             "servers": [
                 {
+                    "type": "https",
                     "tag": "remote-dns",
-                    "address": "https://1.1.1.1/dns-query",
-                    "address_resolver": "local-dns",
-                    "detour": "auto-eu",
+                    "server": "1.1.1.1",
+                    "domain_resolver": "local-dns",
+                    "detour": "SMART-Нидерланды [S+]",
                 },
                 {
+                    "type": "udp",
                     "tag": "local-dns",
-                    "address": "192.168.10.1",
-                    "detour": "direct",
+                    "server": "192.168.10.1",
                 },
             ],
             "rules": [
                 {
-                    "outbound": ["direct"],
-                    "server": "local-dns",
-                },
-                {
                     "domain_suffix": [
+                        "gstatic.com",
+                        "cloudflare.com",
                         "userapi.co.uk",
                         "userapi.com",
                         ".ru",
@@ -223,27 +221,33 @@ def render_singbox() -> dict:
                 "tag": "mixed-in",
                 "listen": "0.0.0.0",
                 "listen_port": 7890,
-                "sniff": True,
             },
             {
                 "type": "tproxy",
                 "tag": "tproxy-in",
                 "listen": "0.0.0.0",
                 "listen_port": 12345,
-                "sniff": True,
-                "sniff_override_destination": True,
             },
         ],
         "outbounds": all_outbounds,
         "route": {
-            "geoip": {
-                "path": "/var/lib/sing-box/geoip.db"
-            },
+            "default_domain_resolver": "local-dns",
+            "rule_set": [
+                {
+                    "tag": "geoip-ru",
+                    "type": "local",
+                    "format": "binary",
+                    "path": "/var/lib/sing-box/geoip-ru.srs",
+                }
+            ],
             "rules": [
+                {"action": "sniff"},
+                {"protocol": "dns", "action": "hijack-dns"},
+                {"port": 53, "action": "hijack-dns"},
                 {
                     "protocol": "quic",
                     "port": 443,
-                    "outbound": "reject",
+                    "action": "reject",
                 },
                 {
                     "protocol": "bittorrent",
@@ -344,7 +348,7 @@ def render_singbox() -> dict:
                 },
                 # Fallback GeoIP RU
                 {
-                    "geoip": "ru",
+                    "rule_set": "geoip-ru",
                     "outbound": "direct",
                 },
                 # Final fallback

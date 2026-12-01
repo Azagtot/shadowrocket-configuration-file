@@ -32,10 +32,10 @@ done
 echo "== 4/5 тесты маршрутизации"
 python3 "$SKILL/scripts/route_sim.py" --tests tests/routes.txt conf/sr_away.conf || fail=1
 
-echo "== 5/5 валидация профиля NAS (sing-box 1.10)"
+echo "== 5/5 валидация профиля NAS (sing-box 1.14)"
 if ssh -o ConnectTimeout=2 -o BatchMode=yes -o IdentityAgent=none -i "$HOME/.ssh/n54l_ed25519" andrey@192.168.10.5 "exit 0" 2>/dev/null; then
-  ssh -o IdentityAgent=none -i "$HOME/.ssh/n54l_ed25519" andrey@192.168.10.5 "cat > /tmp/check-sb.json && /nix/store/3fp3sxj6hjgp72p3h8zsgkg346ar1q3z-sing-box-1.10.1/bin/sing-box check -c /tmp/check-sb.json" < conf/sing-box-nas.json || fail=1
-  echo "sing-box 1.10 на Apofis: конфигурация валидна"
+  ssh -o IdentityAgent=none -i "$HOME/.ssh/n54l_ed25519" andrey@192.168.10.5 "cat > /tmp/check-sb.json && /run/current-system/sw/bin/sing-box check -c /tmp/check-sb.json" < conf/sing-box-nas.json || fail=1
+  echo "sing-box 1.14 на Apofis: конфигурация валидна"
 else
   python3 -m json.tool conf/sing-box-nas.json >/dev/null || fail=1
   echo "sing-box JSON синтаксис: валиден (Apofis офлайн)"
