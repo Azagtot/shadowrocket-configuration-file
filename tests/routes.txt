@@ -42,6 +42,7 @@ away yt-video-upload.l.google.com      PROXY
 *    avatars.mds.yandex.net       DIRECT
 *    mc.yandex.ru                 REJECT
 *    an.yandex.ru                 REJECT
+*    metrika.yandex.ru            DIRECT
 
 # --- домашний NAS и сервисы зоны *.nas напрямую мимо прокси
 *    home.nas                     DIRECT
