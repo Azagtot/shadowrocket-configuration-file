@@ -34,7 +34,7 @@ python3 "$SKILL/scripts/route_sim.py" --tests tests/routes.txt conf/sr_away.conf
 
 echo "== 5/5 валидация профиля NAS (sing-box 1.14)"
 if ssh -o ConnectTimeout=2 -o BatchMode=yes -o IdentityAgent=none -i "$HOME/.ssh/n54l_ed25519" andrey@192.168.10.5 "exit 0" 2>/dev/null; then
-  ssh -o IdentityAgent=none -i "$HOME/.ssh/n54l_ed25519" andrey@192.168.10.5 "cat > /tmp/check-sb.json && /run/current-system/sw/bin/sing-box check -c /tmp/check-sb.json" < conf/sing-box-nas.json || fail=1
+  ssh -o IdentityAgent=none -i "$HOME/.ssh/n54l_ed25519" andrey@192.168.10.5 "cat > /tmp/check-sb.json && sudo /run/current-system/sw/bin/sing-box check -c /tmp/check-sb.json" < conf/sing-box-nas.json || fail=1
   echo "sing-box 1.14 на Apofis: конфигурация валидна"
 else
   python3 -m json.tool conf/sing-box-nas.json >/dev/null || fail=1
