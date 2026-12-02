@@ -34,7 +34,7 @@ PROFILES = {
     "sr_away.conf": {
         "name": "sr_away",
         "desc": "YouTube и зарубежный трафик через VPN, сервисы РФ напрямую",
-        "policy": "PROXY",
+        "policy": "EU-GROUP",
         "comment": "# YouTube: через VPN. Правило стоит до GEOIP,RU и RU-whitelist, чтобы\n"
                    "# российские CDN-узлы googlevideo не ушли напрямую",
     },
@@ -59,26 +59,12 @@ def render_singbox() -> dict:
     # Выделенные ноды (Dedicated VPS)
     custom_nodes = [
         {
-            "type": "vless",
-            "tag": "US-JustHost-DFW",
-            "server": "193.233.204.187",
-            "server_port": 8443,
-            "uuid": "816ffb11-d046-47bf-8da0-d54b30d87f48",
-            "flow": "xtls-rprx-vision",
-            "packet_encoding": "xudp",
-            "tls": {
-                "enabled": True,
-                "server_name": "www.apple.com",
-                "utls": {
-                    "enabled": True,
-                    "fingerprint": "chrome",
-                },
-                "reality": {
-                    "enabled": True,
-                    "public_key": "SmImNqRWvqP6xFs215N2Z5QPR49FsodXxQCosOJYU2c",
-                    "short_id": "8a7b6c5d",
-                },
-            },
+            "type": "shadowsocks",
+            "tag": "US-JustHost-DFW-SS",
+            "server": "194.135.104.212",
+            "server_port": 8444,
+            "method": "2022-blake3-aes-128-gcm",
+            "password": os.environ.get("JUSTHOST_SS_PASSWORD", "REPLACE_ME_IN_ENV"),
         },
     ]
 
@@ -105,28 +91,29 @@ def render_singbox() -> dict:
                 "BRIDGE-Швеция",
             ],
             "url": "http://www.gstatic.com/generate_204",
-            "interval": "3m",
-            "tolerance": 50,
+            "interval": "5m",
+            "tolerance": 150,
+            "idle_timeout": "30m",
+            "interrupt_exist_connections": False,
         },
         {
             "type": "selector",
             "tag": "AI-GROUP",
             "outbounds": [
+                "US-JustHost-DFW-SS",
                 "SМART-Канада [S+]",
                 "SМART-Канада",
-                "SМART-Япония",
                 "BRIDGE-Германия",
                 "SMART-Нидерланды [S+]",
-                "US-JustHost-DFW",
             ],
-            "default": "SМART-Канада [S+]",
+            "default": "US-JustHost-DFW-SS",
         },
         {
             "type": "selector",
             "tag": "PROXY",
             "outbounds": [
                 "auto-eu",
-                "US-JustHost-DFW",
+                "US-JustHost-DFW-SS",
                 "SMART-Швеция [S+]",
                 "BRIDGE-Германия",
                 "SMART-Нидерланды [S+]",

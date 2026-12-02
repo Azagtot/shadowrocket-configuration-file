@@ -5,17 +5,17 @@
 # поэтому тесты с IP используем только для нероссийских адресов или адресов из IP-списков.
 # Часть ожиданий сверена с реальным приложением через Config -> Test Rule (2026-10-16, v2.2.92).
 
-# --- YouTube: через VPN в sr_away
-away www.youtube.com              PROXY
-away rr3---sn-abc.googlevideo.com PROXY
-away i.ytimg.com                  PROXY
-away youtubei.googleapis.com      PROXY
+# --- YouTube: через EU-GROUP (быстрейший EU-узел) в sr_away
+away www.youtube.com              EU-GROUP
+away rr3---sn-abc.googlevideo.com EU-GROUP
+away i.ytimg.com                  EU-GROUP
+away youtubei.googleapis.com      EU-GROUP
 # дополнительные домены YouTube (нет в списке автора; itdoginfo/allow-domains, сверка 2026-10-16)
-away jnn-pa.googleapis.com             PROXY
-away yt3.googleusercontent.com         PROXY
-away ytimg.l.google.com                PROXY
-away yting.com                         PROXY
-away yt-video-upload.l.google.com      PROXY
+away jnn-pa.googleapis.com             EU-GROUP
+away yt3.googleusercontent.com         EU-GROUP
+away ytimg.l.google.com                EU-GROUP
+away yting.com                         EU-GROUP
+away yt-video-upload.l.google.com      EU-GROUP
 # реклама YouTube режется (adblock стоит выше правила YouTube)
 *    ads.youtube.com              REJECT
 
