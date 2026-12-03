@@ -104,8 +104,6 @@ def render_singbox() -> dict:
                 "US-JustHost-DFW-SS",
                 "SМART-Канада [S+]",
                 "SМART-Канада",
-                "BRIDGE-Германия",
-                "SMART-Нидерланды [S+]",
             ],
             "default": "US-JustHost-DFW-SS",
         },
