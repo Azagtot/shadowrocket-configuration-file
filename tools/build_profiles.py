@@ -332,6 +332,23 @@ def render_singbox() -> dict:
                     ],
                     "outbound": "AI-GROUP",
                 },
+                # KinoPub (API, зеркала и клиенты) — строго через auto-eu, выше GeoIP RU
+                {
+                    "domain_suffix": [
+                        "kino.pub",
+                        "kino.watch",
+                        "kinopub.online",
+                        "srvkp.com",
+                        "service-kp.com",
+                        "ios-kp.store",
+                        "alador.space",
+                        "support-kp.com",
+                        "kp-apps.xyz",
+                        "kpdl.link",
+                        "kpdl.cc",
+                    ],
+                    "outbound": "auto-eu",
+                },
                 # Fallback GeoIP RU
                 {
                     "rule_set": "geoip-ru",

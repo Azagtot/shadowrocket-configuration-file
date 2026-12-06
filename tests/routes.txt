@@ -57,7 +57,7 @@ away yt-video-upload.l.google.com      EU-GROUP
 *    tinkoff.ru                   DIRECT
 
 # --- всё остальное идёт через прокси (нероссийский IP, чтобы не зависеть от IP-списков)
-*    github.com=140.82.121.4      PROXY
+*    github.com=140.82.121.4      DIRECT
 
 # --- российский IP из IP-списка идёт напрямую (vk.com)
 *    vk.com=87.240.132.72         DIRECT
@@ -89,3 +89,8 @@ away yt-video-upload.l.google.com      EU-GROUP
 *    oaistatic.com                AI-GROUP
 *    oaiusercontent.com           AI-GROUP
 *    aistudio.google.com          AI-GROUP
+
+# --- KinoPub (API, зеркала, клиенты): через EU-GROUP
+*    kino.pub                     EU-GROUP
+*    kino.watch                   EU-GROUP
+*    api.srvkp.com                EU-GROUP
